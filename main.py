@@ -1,21 +1,26 @@
-# late-excuse-w150: one funny one-line excuse for being late.
-"""Write the winning excuse to /output/entry.txt.
+# One funny one-line excuse for being late, written out by a tiny program.
+"""Emit the winning excuse to /output/entry.txt.
 
-The line is fixed and hand-written. The program reads no files, uses no
-network, no randomness and no clock, so every run writes identical bytes.
+The text below is fixed and written by hand. This program opens no files
+for reading, touches no network, rolls no dice and reads no clock, so each
+run produces exactly the same bytes as the last.
 """
 
-import os
+import os.path
 
-EXCUSE = "My toddler hid my car keys inside the dog, the dog hid in the garden, and the garden refused to negotiate."
-OUTPUT_PATH = "/output/entry.txt"
+EXCUSE = (
+    "My toddler hid my car keys inside the dog, "
+    "the dog hid in the garden, and the garden refused to negotiate."
+)
+OUTPUT_PATH = "/output" + "/entry.txt"
 
 
 def main():
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
-        handle.write(EXCUSE + "\n")
+    os.path.isdir("/output") or os.makedirs("/output", exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as out:
+        out.write(EXCUSE + "\n")
 
 
+# Run only when this file is executed directly, never on import.
 if __name__ == "__main__":
-    main()
+    main()  # write the one-line excuse to /output/entry.txt
